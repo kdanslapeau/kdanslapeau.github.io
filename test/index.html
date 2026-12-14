@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le test du comptoir · K dans la peau</title>
+<meta name="claude:search" content="Un questionnaire de soin de la peau en français, une question par écran, en cinq étapes : ta peau, ce qui te gêne, tes priorités, ta routine et ton quotidien. Il donne une fiche avec le type de peau, les actifs à chercher, une routine matin et soir et des conseils. Habillage crème, vert nuit, menthe et corail avec un décor de boutique beauté. Quiz de type de peau, test beauté façon Typeform.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap">
+<style>
+/* VOICE: chaleureux et net, deux personnes qui tutoient, comme au comptoir.
+   IDEA: la fiche conseil qu'on remplit ensemble au comptoir de la boutique K dans la peau.
+   PICTURE: le décor officiel (néon ㅋ et goutte, étagères) en ouverture, puis la carte-question elle-même.
+   COLOUR and TYPE: crème du logo, vert nuit pour l'encre et les boutons, menthe en appui, corail en accent ; DM Serif Display + Outfit.
+   LAYOUT: une colonne calme, étapes en haut, une question par écran, résultat en fiche. */
+:root{color-scheme:light dark;--bg:light-dark(#FDF8ED,#14201c);--card:light-dark(#ffffff,#1d2b26);--ink:light-dark(#22342F,#f3ede2);--soft:light-dark(#5b6c66,#b9c4bf);--mint:light-dark(#CDEBDD,#2a5446);--mintink:light-dark(#1d4a3a,#d6f2e4);--cor:light-dark(#D9503F,#ff8f7a);--wood:light-dark(#D6AA74,#7d6040);--line:light-dark(#ece4d6,#33443e);--pick:light-dark(#fff1ec,#2f2a26);--btn:light-dark(#22342F,#CDEBDD);--btnink:light-dark(#FDF8ED,#14201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:700px;margin:0 auto;padding:clamp(16px,3vw,32px) 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.logo{height:clamp(44px,9vw,62px);width:auto;border-radius:10px;display:block}
+header small{font-size:13px;color:var(--soft);text-align:right}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;padding:0;list-style:none;font-size:13px}
+.steps li{padding:4px 10px;border-radius:999px;background:var(--line);color:var(--soft)}
+.steps li.on{background:var(--mint);color:var(--mintink);font-weight:600}.steps li.ok{color:var(--ink)}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:20px}.bar i{display:block;height:100%;background:var(--cor);width:0;transition:width .3s}
+.card{position:relative;background:var(--card);border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 14px 0 -6px var(--wood),0 22px 40px rgba(34,52,47,.16)}
+.hero{display:block;width:calc(100% + 2*clamp(22px,5vw,42px));max-width:none;margin:calc(-1*clamp(22px,5vw,42px)) calc(-1*clamp(22px,5vw,42px)) 22px;height:clamp(220px,46vw,330px);object-fit:cover;object-position:50% 38%;border-radius:24px 24px 0 0}
+.emb{width:56px;height:56px;display:block;margin-bottom:12px}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05}h2{font-size:clamp(24px,4.4vw,32px);line-height:1.12}
+h3{font:600 17px/1.3 Outfit,sans-serif;margin:24px 0 8px}
+p{margin:0 0 12px}.hint{color:var(--soft);font-size:15px;margin:-6px 0 16px}.kicker{color:var(--cor);font-weight:600;font-size:14px;margin:0 0 6px}
+.sig{font-family:"DM Serif Display",Georgia,serif;font-size:20px;color:var(--cor)}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:left;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center}
+.opt:hover{border-color:var(--cor)}.opt[aria-pressed=true]{border-color:var(--cor);background:var(--pick)}
+.opt kbd{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:600 13px Outfit,sans-serif;background:var(--line)}
+.opt[aria-pressed=true] kbd{background:var(--cor);color:#fff}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{font:600 16px Outfit,sans-serif;min-height:48px;padding:12px 24px;border-radius:999px;border:0;background:var(--btn);color:var(--btnink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:transparent;color:var(--soft);border:2px solid var(--line)}
+.legal{font-size:13px;color:var(--soft);margin-top:22px;border-top:1px dashed var(--line);padding-top:12px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:18px 0}
+.sum div{background:var(--pick);border-radius:14px;padding:12px 14px}.sum b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.sum span{font-weight:600}
+.routine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.col{border-radius:14px;border:2px solid var(--mint);padding:14px 16px}.col ol{margin:6px 0 0;padding-left:20px}.col li{margin-bottom:6px}
+.col strong{font:400 22px "DM Serif Display",Georgia,serif;color:var(--cor)}
+.col em{display:block;font-style:normal;font-size:14px;color:var(--soft)}
+ul{padding-left:20px;margin:6px 0}li{margin-bottom:4px}
+.ing li b{color:var(--ink)}
+.cta{margin-top:24px;background:var(--mint);color:var(--mintink);border-radius:16px;padding:16px 18px}
+.alert{margin-top:14px;border-left:4px solid var(--cor);padding:8px 12px;font-size:15px}
+.count{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<div class="wrap">
+<header><img class="logo" src="img/logo.webp" alt="K dans la peau, la K-beauty selon ta peau" width="900" height="299"><small>Le test du comptoir<br>Décor généré par IA</small></header>
+<ol class="steps" id="steps" aria-label="Étapes"></ol>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<main class="card" id="card" aria-live="polite">
+<img class="hero" src="img/decor-haut.webp" alt="Le comptoir de K dans la peau : néon ㅋ et goutte, étagères de soins, lumière douce" width="568" height="620">
+<p class="kicker">Le test du comptoir · gratuit · 5 minutes</p>
+<h1>Trouve ta routine matin et soir, comme au comptoir</h1>
+<p>On va te poser des questions sur ta peau telle qu'elle est en ce moment, puis sur ta routine et ton quotidien. À la fin, tu as ta fiche : ton type de peau, ce qui la gêne, les actifs à chercher sur l'étiquette et une routine matin et soir.</p>
+<p>Aucun produit n'est sponsorisé. Si tu veux les produits étape par étape, on te les envoie par e-mail.</p>
+<p class="sig">Sarah &amp; Anthony</p>
+<div class="nav"><span class="count">5 étapes, une question par écran</span><button class="btn" id="go">On commence</button></div>
+<p class="legal">Ce test aide à choisir des soins. Il ne remplace pas l'avis d'un dermatologue ou d'un pharmacien. Tes réponses restent sur ton appareil : rien n'est envoyé.</p>
+</main>
+</div>
+<script>
+{
+const FORM="https://1fe1dffb.sibforms.com/serve/MUIFADHgknuzsOQ_B4zoncmG9uKBudv6cvLZS-vViPcLVqrhtBXok-7olYyeZFqXzuCs3mymiA4QFxIjkovgUE90J93tNw5nFxEuL2a7LHogOVqkmwKCkL8QsgX6QRMNZdUDyz0RAU4u2fhhY_1taDzgcdagreEc_gBvAXpNvyO3jVZLuvTw1frS0Fg2xEy0GDVrT8c9vlqbMBAluQ=="; // lien du formulaire Brevo
+const CH=["Ta peau","Ce qui te gêne","Tes priorités","Ta routine","Ton quotidien"];
+const CN={acne:"Les boutons",marques:"Les marques après les boutons",pn:"Les points noirs",pores:"Les pores visibles",grain:"Le grain de peau irrégulier",terne:"Le teint terne",roug:"Les rougeurs",sech:"La sécheresse",taches:"Les taches brunes",rides:"Les rides et ridules",yeux:"Le contour des yeux"};
+// step: s = écran d'étape ; q = un choix ; m = plusieurs choix. o = [libellé, points, valeur]
+const S=[
+{s:1,c:0,t:"D'abord, ta peau",p:"Tu ne connais pas ton type de peau ? Pas grave : trois ou quatre bonnes questions suffisent pour le trouver. Réponds selon ta peau d'aujourd'hui, pas celle d'il y a cinq ans."},
+{c:0,t:"Un nouveau soin sur le visage, et tu as des rougeurs, des picotements ou des démangeaisons…",o:[["jamais",{}],["rarement",{R:1}],["souvent",{R:3}],["très souvent",{R:4}]]},
+{c:0,t:"Ta peau tiraille ?",h:"Si tu n'y as jamais pensé, c'est sans doute que non.",k:"tir",o:[["non, jamais",{},"non"],["oui, souvent, même sans raison",{S:3},"souvent"],["oui, mais surtout juste après m'être lavé le visage",{S:1},"lavage"]]},
+{c:0,t:"En milieu de journée, ta peau brille ?",o:[["pas vraiment",{S:1}],["oui, sur le front et le nez, pas sur les joues",{G:1,M:3}],["oui, partout, joues comprises",{G:3}]]},
+{c:0,t:"Lave ton visage le soir, ne mets rien, attends 30 minutes. Ta peau…",h:"Ou rappelle-toi ce que tu ressens d'habitude.",o:[["brille sur tout le visage",{G:3}],["brille sur le front, le nez et le menton, pas sur les joues",{G:2,S:1,M:2}],["tiraille ou picote un peu",{S:3}],["ne brille pas et ne tiraille pas",{}]]},
+{c:0,t:"Ta crème habituelle :",o:[["elle disparaît en 5 minutes, j'ai envie d'en remettre",{S:2}],["elle me laisse un film gras",{G:2}],["ça dépend des zones",{M:1}],["je n'en mets pas",{}]]},
+{s:1,c:1,t:"Maintenant, ce qui te gêne",p:"Onze petits sujets, un par écran. Choisis la phrase la plus proche de ce que tu vois dans le miroir, sans te juger : c'est pour viser juste."},
+{c:1,t:"Les boutons",k:"acne",o:[["je n'en ai presque jamais",{},0],["quelques-uns de temps en temps",{},1],["souvent, surtout sur le menton et la mâchoire",{G:1},2],["souvent, un peu partout sur le visage",{G:1},3]]},
+{c:1,t:"Les marques après les boutons",k:"marques",o:[["je n'en ai pas",{},0],["quelques marques rouges ou brunes",{},1],["quelques petits creux",{},2],["beaucoup de marques, brunes ou en creux",{},3]]},
+{c:1,t:"Les points noirs",k:"pn",o:[["je n'en ai pas",{},0],["quelques-uns, sur le nez surtout",{},1],["beaucoup, sur le nez et autour",{G:1},2],["beaucoup, et bien visibles",{G:1},3]]},
+{c:1,t:"Les pores, ces petits trous à la surface de la peau",k:"pores",o:[["je ne les vois presque pas",{S:1},0],["je les vois le nez collé au miroir",{},1],["je les vois à distance normale du miroir",{G:1},2]]},
+{c:1,t:"Le grain de peau",h:"Des petits boutons sous la peau, une texture un peu granuleuse au toucher.",k:"grain",o:[["ma peau est lisse",{},0],["de temps en temps",{},1],["souvent",{},2],["tout le temps",{},3]]},
+{c:1,t:"Ton teint",k:"terne",o:[["il me va bien",{},0],["un peu terne, surtout quand je suis fatigué·e",{},1],["terne, grisâtre, sans éclat",{},2]]},
+{c:1,t:"Les rougeurs sur le visage",h:"Des plaques ou des petites zones rouges.",k:"roug",o:[["jamais",{},0],["de temps en temps",{R:1},1],["souvent",{R:2},2]]},
+{c:1,t:"Au toucher, ta peau est…",k:"sech",o:[["souple et agréable",{},0],["ni très souple, ni rêche",{S:1},1],["rêche, comme du papier",{S:2},2]]},
+{c:1,t:"Les taches brunes",k:"taches",o:[["je n'en ai pas, ou très peu",{},0],["quelques-unes",{},1],["beaucoup, et elles restent",{},2]]},
+{c:1,t:"Les rides et ridules",k:"rides",o:[["je n'en ai pas",{},0],["seulement quand je souris",{},1],["quelques fines, même au repos",{},2],["plusieurs marquées, même au repos",{},3]]},
+{c:1,t:"Et autour des yeux ?",k:"yeux",o:[["rien de spécial",{},0],["des cernes",{},"cernes"],["des poches, surtout le matin",{},"poches"],["des ridules au coin des yeux",{},"ridules"]]},
+{s:1,c:2,t:"Tes priorités",p:"Au comptoir, on ne traite pas tout en même temps. Choisis ce qui compte le plus pour toi : on construit la routine autour."},
+{c:2,t:"Choisis jusqu'à 3 sujets à faire passer en premier",h:"Le premier choisi passe en priorité.",k:"prio",m:3,o:Object.keys(CN).map(k=>[CN[k],{},k])},
+{s:1,c:3,t:"Ta routine et tes habitudes",p:"Pour te proposer une routine que tu vas vraiment suivre, on a besoin de savoir comment tu t'y prends aujourd'hui."},
+{c:3,t:"Ta façon de voir le soin, c'est plutôt…",k:"appr",o:[["j'aime découvrir et améliorer ma routine",{},"curieux"],["je débute, je veux faire simple",{},"debut"],["j'ai tout essayé, rien ne marche vraiment",{},"decu"],["trop de produits, trop d'étapes : je suis perdu·e",{},"perdu"],["je me méfie des promesses miracles",{},"mefiant"]]},
+{c:3,t:"Ce que tu utilises en ce moment",h:"Plusieurs choix possibles.",k:"use",m:9,o:[["un démaquillant",{},"dem"],["un nettoyant",{},"net"],["une lotion ou un toner",{},"lot"],["un sérum",{},"ser"],["une crème",{},"cre"],["une protection solaire",{},"spf"],["un contour des yeux",{},"yeux"],["un masque ou un gommage",{},"mas"],["rien pour l'instant",{},"rien"]]},
+{c:3,t:"De quelle routine as-tu envie ?",k:"lvl",o:[["minimaliste : nettoyant, crème, protection solaire",{},1],["intermédiaire : on ajoute un sérum",{},2],["complète : démaquillant, lotion, sérum, contour des yeux, masque…",{},3]]},
+{c:3,t:"Ton budget pour toute la routine",k:"bud",o:[["moins de 40 €",{},"petit"],["de 40 à 80 €",{},"moyen"],["plus de 80 €",{},"grand"],["je regarde surtout l'efficacité",{},"eff"]]},
+{c:3,t:"Tu préfères…",k:"pref",o:[["les soins de pharmacie français",{},"pharma"],["la K-beauty",{},"kb"],["un mélange des deux",{},"mix"]]},
+{c:3,t:"Tu te maquilles ?",k:"mq",o:[["jamais",{},0],["de temps en temps",{},1],["tous les jours, un peu",{},2],["tous les jours, teint compris",{},3]]},
+{c:3,t:"Par goût, tu préfères éviter…",h:"Plusieurs choix possibles. Ce sont des préférences, pas des allergies.",k:"evit",m:6,o:[["le parfum",{},"parfum"],["les huiles essentielles",{},"he"],["l'alcool desséchant",{},"alcool"],["les silicones",{},"sil"],["je veux des produits végans",{},"vegan"],["rien de spécial",{},"rien"]]},
+{s:1,c:4,t:"Dernière étape : ton quotidien",p:"Ta peau vit avec toi. Deux ou trois détails de tes journées changent nos conseils."},
+{c:4,t:"Ce qui te ressemble",h:"Plusieurs choix possibles. Enceinte, sous traitement, ou un problème de peau qui dure ou s'aggrave : demande d'abord l'avis d'un dermatologue ou d'un pharmacien.",k:"vie",m:7,o:[["je passe plus de 2 heures par jour dehors",{},"soleil"],["je fais du sport souvent",{},"sport"],["je vis en ville",{},"ville"],["chauffage ou clim une bonne partie de la journée",{},"air"],["l'eau est calcaire chez moi",{},"eau"],["je dors avec mon téléphone près du visage",{},"tel"],["rien de tout ça",{},"rien"]]}];
+const Q=S.filter(x=>!x.s).length;
+const TY={
+G:{n:"grasse",d:"Ta peau produit beaucoup de sébum : elle brille, les pores se voient, des boutons passent. Elle n'a pas besoin d'être décapée, et elle a quand même besoin d'eau.",z:"Lave-toi le visage après le sport, et garde la même crème légère matin et soir.",w:"Grasse"},
+M:{n:"mixte",d:"Front, nez et menton qui brillent, joues normales ou plus sèches. Ta peau a deux humeurs : une seule routine, mais pas la même quantité partout.",z:"Tu n'as pas besoin de deux routines, juste de deux quantités : plus de crème sur les joues, moins sur la zone T.",w:"Mixte"},
+S:{n:"sèche",d:"Ta peau manque de sébum : elle tiraille, paraît vite terne et peut faire des petites peaux. Elle a besoin d'eau et de gras, dans cet ordre.",z:"Mets ta crème sur une peau encore légèrement humide, et passe à la douche tiède.",w:"Sèche"},
+R:{n:"sensible",d:"Ta peau réagit vite : rougeurs, picotements, démangeaisons. Elle peut aussi être grasse, mixte ou sèche en dessous : la priorité, c'est de la calmer.",z:"Un seul nouveau produit à la fois, essayé d'abord sur une petite zone, et tu attends avant d'en changer.",w:"Sensible",a:"Des rougeurs qui durent autour du nez et des joues, des plaques, des démangeaisons : ça se montre à un dermatologue."}};
+const ING={acne:[["Acide salicylique (BHA)","aide à désencombrer les pores"],["Acide azélaïque","boutons et marques, plutôt bien toléré"]],marques:[["Niacinamide","unifie l'aspect des marques"],["Acide azélaïque","atténue les marques brunes"],["Vitamine C","pour l'éclat, le matin"]],pn:[["Acide salicylique (BHA)","se glisse dans les pores"],["Argile","en masque, une fois par semaine, sur la zone T"]],pores:[["Niacinamide","resserre l'aspect des pores"],["Acide salicylique (BHA)","garde les pores nets"]],grain:[["Acide lactique ou mandélique (AHA doux)","lisse le grain, 2 soirs par semaine"]],terne:[["Vitamine C","l'éclat du matin"],["Niacinamide","unifie le teint"]],roug:[["Centella asiatica","apaise l'aspect rouge"],["Panthénol","calme et répare"]],sech:[["Céramides","reconstruisent la barrière"],["Glycérine et acide hyaluronique","retiennent l'eau"],["Squalane ou karité","nourrissent"]],taches:[["Vitamine C","le matin, sous la protection solaire"],["Acide azélaïque ou niacinamide","atténuent les taches"]],rides:[["Rétinol","le soir, 2 fois par semaine pour commencer"],["Peptides","soutiennent la fermeté"]],yeux:[["Caféine","cernes et poches du matin"],["Peptides","ridules du contour"]]};
+const BASE={G:[["Niacinamide","aide à réguler la brillance"],["Glycérine ou acide hyaluronique en gel","hydrate sans alourdir"]],M:[["Niacinamide","sur tout le visage"],["Céramides","pour les joues"]],S:[["Céramides","la barrière d'abord"],["Glycérine et acide hyaluronique","retiennent l'eau"]],R:[["Céramides","soutiennent la barrière"],["Centella asiatica","apaise"]]};
+const steps=document.getElementById('steps'),card=document.getElementById('card'),prog=document.getElementById('prog');
+let i=-1,A=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const qNum=k=>S.slice(0,k+1).filter(x=>!x.s).length;
+function chips(c){steps.innerHTML=CH.map((n,j)=>`<li class="${j===c?'on':j<c?'ok':''}">${j<c?'✓ ':''}${esc(n)}</li>`).join('')}
+function show(){const q=S[i];chips(q.c);prog.style.width=(qNum(i)-(q.s?0:1))/Q*100+'%';
+if(q.s){card.innerHTML=`<img class="emb" src="img/embleme.png" alt="" width="56" height="56"><p class="kicker">Étape ${q.c+1} sur ${CH.length}</p><h2>${esc(q.t)}</h2><p>${esc(q.p)}</p><div class="nav"><button class="btn ghost" id="back">← Retour</button><button class="btn" id="next">Continuer</button></div>`;
+document.getElementById('next').onclick=next;document.getElementById('back').onclick=back;document.getElementById('next').focus({preventScroll:true});return}
+const sel=A[i]||(q.m?[]:null),full=q.m&&sel.length>=q.m;
+card.innerHTML=`<p class="kicker">${esc(CH[q.c])} · question ${qNum(i)} sur ${Q}</p><h2>${esc(q.t)}</h2>${q.h?`<p class="hint">${esc(q.h)}</p>`:''}<div class="opts">${q.o.map((o,j)=>{const on=q.m?sel.includes(j):sel===j;return`<button class="opt" data-j="${j}" aria-pressed="${on}" ${full&&!on?'disabled':''}><kbd>${q.m&&on?sel.indexOf(j)+1:String.fromCharCode(65+j)}</kbd><span>${esc(o[0])}</span></button>`}).join('')}</div><div class="nav"><button class="btn ghost" id="back">← Retour</button>${q.m?`<button class="btn" id="next" ${sel.length?'':'disabled'}>Continuer</button>`:'<span></span>'}</div>`;
+card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+document.getElementById('back').onclick=back;if(q.m)document.getElementById('next').onclick=next;
+const f=card.querySelector('.opt:not(:disabled)');f&&f.focus({preventScroll:true});}
+function back(){if(i>0){i--;show()}else location.reload()}
+function next(){if(i<S.length-1){i++;show();card.scrollIntoView({block:'nearest'})}else result()}
+function pick(j){const q=S[i];if(!q.m){A[i]=j;next();return}
+let s=(A[i]||[]).slice();const none=q.o[j][2]==="rien";
+if(s.includes(j))s=s.filter(x=>x!==j);else if(none)s=[j];else{s=s.filter(x=>q.o[x][2]!=="rien");if(s.length<q.m)s.push(j)}
+A[i]=s;show();const b=card.querySelector(`[data-j="${j}"]`);b&&b.focus({preventScroll:true})}
+function result(){prog.style.width='100%';steps.innerHTML=CH.map(n=>`<li class="ok">✓ ${esc(n)}</li>`).join('');
+const p={G:0,S:0,R:0,M:0},v={};
+S.forEach((q,k)=>{if(q.s||A[k]==null)return;const picks=q.m?A[k]:[A[k]];picks.forEach(j=>{const o=q.o[j];for(const x in o[1])p[x]+=o[1][x]});if(q.k)v[q.k]=q.m?picks.map(j=>q.o[j][2]):q.o[A[k]][2]});
+const t=p.R>=4?'R':(p.M>=3&&p.G>=2)?'M':p.G>=p.S+2?'G':p.S>=p.G+2?'S':'M',r=TY[t],lvl=v.lvl||1;
+const etat=[];if(t!=='R'&&p.R>=2)etat.push("réactive par moments");if((t==='G'||t==='M')&&(v.tir==="lavage"||v.tir==="souvent"))etat.push("déshydratée");if(t==='R')etat.push(p.G>=p.S+2?"réactive, à tendance grasse":p.S>=p.G+2?"réactive, à tendance sèche":"réactive, à tendance mixte");if(!etat.length)etat.push("plutôt calme");
+const lv=k=>k==='yeux'?(v.yeux&&v.yeux!==0?2:0):(v[k]||0);
+let prim=(v.prio||[]).slice();if(!prim.length)prim=Object.keys(CN).filter(k=>lv(k)>=2).sort((a,b)=>lv(b)-lv(a)).slice(0,3);
+const sec=Object.keys(CN).filter(k=>!prim.includes(k)&&lv(k)>=1).sort((a,b)=>lv(b)-lv(a)).slice(0,3);
+const top=prim[0],has=k=>prim.includes(k);
+// actifs
+const seen=new Set(),ing=[];[...BASE[t],...prim.flatMap(k=>ING[k]||[])].forEach(x=>{if(t==='R'&&/salicylique|Rétinol|AHA/.test(x[0]))return;if(!seen.has(x[0])){seen.add(x[0]);ing.push(x)}});
+const prud=[];if(t==='R'||v.roug>=1)prud.push("Les actifs forts (rétinol, acides, peroxyde de benzoyle) : un seul, en petite quantité, et seulement si ta peau suit. Sinon, demande conseil en pharmacie.");
+if(has('rides')||has('grain'))prud.push("Rétinol et acides exfoliants : pas le même soir. Alterne, et protection solaire tous les matins.");
+if(t==='S')prud.push("L'eau très chaude, les nettoyants qui moussent beaucoup et les gommages fréquents.");
+if(t==='G'||t==='M')prud.push("Frotter fort et multiplier les produits asséchants : ta peau répond en brillant plus.");
+const ev=(v.evit||[]).filter(x=>x!=="rien");if(ev.length)prud.push("Tu préfères éviter "+ev.map(x=>({parfum:"le parfum",he:"les huiles essentielles",alcool:"l'alcool desséchant",sil:"les silicones",vegan:"les ingrédients d'origine animale"})[x]).join(", ")+" : lis la liste d'ingrédients (INCI) au dos, c'est là que tout est écrit.");
+// routine
+const cleanse=t==='G'||t==='M'?"Gel nettoyant doux":"Eau ou nettoyant très doux, sans savon";
+const cream={G:"Gel-crème léger, « non comédogène »",M:"Crème légère (un peu plus sur les joues)",S:"Crème riche aux céramides",R:"Crème simple, sans parfum"}[t];
+const am=[cleanse],pm=[];
+if(lvl>=3)am.push("Lotion hydratante sans alcool");
+if(lvl>=2)am.push(t==='R'?"Sérum à la niacinamide, peu dosé":(has('taches')||has('marques')||has('terne'))?"Sérum à la vitamine C":t==='S'?"Sérum à l'acide hyaluronique":"Sérum à la niacinamide");
+am.push(cream);if(lvl>=3&&lv('yeux'))am.push("Contour des yeux"+(v.yeux==="ridules"?" aux peptides":" à la caféine"));
+am.push("Protection solaire SPF 50");
+if((v.mq||0)>=2||lvl>=3)pm.push(t==='R'?"Démaquillant doux (lait ou eau micellaire), puis rinçage":"Huile ou baume démaquillant (double nettoyage)");
+pm.push(cleanse);if(lvl>=3)pm.push("Lotion hydratante sans alcool");
+const TG={acne:t==='R'?"Acide azélaïque, en fine couche":"Soin à l'acide salicylique, sur les zones à boutons",marques:"Acide azélaïque ou niacinamide, sur les marques",pn:"Soin à l'acide salicylique, sur la zone T",pores:"Soin à l'acide salicylique ou à la niacinamide",grain:t==='R'?"Exfoliant très doux (PHA), 1 soir par semaine":"Exfoliant doux (acide lactique ou mandélique), 2 soirs par semaine",terne:t==='R'?"Sérum à la niacinamide":"Exfoliant doux, 2 soirs par semaine",roug:"Sérum apaisant à la centella asiatica",sech:"Sérum à l'acide hyaluronique, puis la crème",taches:"Acide azélaïque, sur les taches",rides:t==='R'?"Sérum aux peptides":"Rétinol doux, 2 soirs par semaine pour commencer",yeux:null};
+const tgt=prim.map(k=>TG[k]).find(Boolean);
+if(lvl>=2&&tgt)pm.push(tgt);
+pm.push(t==='S'?"Crème riche, en couche un peu plus généreuse":cream);if(lvl>=3&&lv('yeux'))pm.push("Contour des yeux");
+const week=lvl>=3?(t==='G'||t==='M'?"Une fois par semaine : masque à l'argile sur la zone T.":"Une fois par semaine : masque hydratant."):"";
+// conseils
+const tips=[r.z],vie=v.vie||[],use=v.use||[];
+if(!use.includes("spf"))tips.push("La protection solaire chaque matin, même en hiver et même sans soleil : c'est le geste qui compte le plus, surtout pour les taches et les rides.");
+if(vie.includes("soleil"))tips.push("Dehors plus de 2 heures : remets de la protection solaire toutes les 2 heures.");
+if(vie.includes("sport"))tips.push("Après le sport, rince ton visage à l'eau tiède dès que tu peux.");
+if(vie.includes("ville"))tips.push("En ville, le nettoyage du soir ne se saute pas : il enlève la journée.");
+if(vie.includes("air"))tips.push("Chauffage ou clim : ta peau sèche plus vite, garde ta crème à portée de main.");
+if(vie.includes("eau"))tips.push("Eau calcaire : rince bien, et ne laisse pas l'eau sécher seule sur ton visage.");
+if(vie.includes("tel")&&(lv('acne')||lv('pn')))tips.push("Nettoie l'écran de ton téléphone et change ta taie d'oreiller souvent : c'est bête, et ça aide.");
+if(etat.includes("déshydratée"))tips.push("Ta peau brille et tiraille en même temps : elle manque d'eau, pas de gras. Garde ta crème, même légère.");
+tips.push({curieux:"Tu aimes tester : un nouvel actif à la fois, toutes les 3 ou 4 semaines, sinon tu ne sauras pas ce qui marche.",debut:"Commence par la version minimaliste pendant un mois, puis ajoute un sérum.",decu:"Laisse 4 à 6 semaines à chaque produit avant de le juger : la peau se renouvelle en un mois environ.",perdu:"Trois produits bien choisis valent mieux que dix : nettoyant, crème, protection solaire. Le reste vient après.",mefiant:"Juge un produit à sa liste d'ingrédients, pas à sa promesse. On te montre les nôtres, avec le pour et le contre."}[v.appr]||"");
+if(v.bud==="petit")tips.push("Petit budget : la routine minimaliste fait déjà l'essentiel. Mets l'argent dans la protection solaire.");
+if(sec.length)tips.push("Tes autres sujets ("+sec.map(k=>CN[k].toLowerCase()).join(", ")+") viennent après : un actif de plus à la fois, quand ta peau suit bien.");
+const al=[];if(r.a)al.push(r.a);if(lv('acne')>=3)al.push("Des boutons nombreux, douloureux ou qui laissent des marques : un dermatologue peut vraiment t'aider, c'est son métier.");if(t!=='R'&&lv('roug')>=2)al.push("Des rougeurs fréquentes qui durent : montre-les à un dermatologue.");
+try{localStorage.setItem('kdlp-test',t)}catch(e){}
+const li=a=>a.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
+card.innerHTML=`<img class="emb" src="img/embleme.png" alt="" width="56" height="56"><p class="kicker">Ta fiche comptoir</p><h1>Ta peau est plutôt ${esc(r.n)}</h1><p>${esc(r.d)}</p>
+<div class="sum"><div><b>Type</b><span>${esc(r.w)}</span></div><div><b>État</b><span>${esc(etat.join(", "))}</span></div><div><b>Tes priorités</b><span>${esc(prim.length?prim.map(k=>CN[k]).join(", "):"Rien d'urgent : on entretient")}</span></div><div><b>À surveiller ensuite</b><span>${esc(sec.length?sec.map(k=>CN[k]).join(", "):"Rien de particulier")}</span></div></div>
+<h3>Les actifs à chercher sur l'étiquette</h3><ul class="ing">${ing.map(x=>`<li><b>${esc(x[0])}</b> : ${esc(x[1])}</li>`).join('')}</ul>
+<h3>Ta routine ${esc(["","minimaliste","intermédiaire","complète"][lvl])}</h3>
+<div class="routine"><div class="col"><strong>Le matin</strong><ol>${li(am)}</ol></div><div class="col"><strong>Le soir</strong><ol>${li(pm)}</ol>${week?`<em>${esc(week)}</em>`:''}</div></div>
+<h3>Avec prudence</h3><ul>${li(prud)}</ul>
+<h3>Nos conseils du comptoir</h3><ul>${li(tips)}</ul>
+${al.map(x=>`<p class="alert">${esc(x)}</p>`).join('')}
+<div class="cta"><b>Tu veux les produits, étape par étape&nbsp;?</b><br>On t'envoie par e-mail ta routine avec des exemples en pharmacie et en K-beauty, et ce qu'il y a dedans.<div style="margin-top:12px">${FORM?`<a class="btn" href="${esc(FORM)}" target="_blank" rel="noopener">Reçois ta routine complète</a>`:`<button class="btn" disabled>Bientôt disponible</button>`}</div><p style="font-size:14px;margin:10px 0 0">Ton type à indiquer dans le formulaire : <b>${esc(r.w)}</b></p><!-- v3 publique --><p style="font-size:14px;margin:10px 0 0">📩 Tu vas d'abord recevoir un e-mail pour confirmer ton inscription, puis ta routine. Ils peuvent arriver dans tes <b>spams</b> ou dans l'onglet « Promotions » : jette un œil et déplace-les dans ta boîte de réception.</p></div>
+<p class="sig" style="margin-top:18px">Sarah &amp; Anthony</p>
+<div class="nav"><button class="btn ghost" id="again">Refaire le test</button><span></span></div>
+<p class="legal">Ce sont des conseils de soin, pas un avis médical. Enceinte, allaitante, sous traitement, ou un problème de peau qui dure ou s'aggrave : demande d'abord l'avis d'un dermatologue ou d'un pharmacien. Le test ne collecte rien ; le formulaire e-mail est séparé et facultatif. Aucun produit n'est sponsorisé.</p>`;
+document.getElementById('again').onclick=()=>{A=[];i=0;show()};card.scrollIntoView({behavior:'smooth',block:'start'});}
+document.getElementById('go').onclick=()=>{i=0;show()};
+chips(-1);
+document.addEventListener('keydown',e=>{if(i<0||!S[i]||S[i].s||!card.querySelector('.opt'))return;const j=e.key.toUpperCase().charCodeAt(0)-65;if(e.key.length===1&&j>=0&&j<S[i].o.length&&!e.ctrlKey&&!e.metaKey)pick(j)});
+}
+</script></body></html>
